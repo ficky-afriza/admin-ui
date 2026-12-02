@@ -3,6 +3,7 @@ import SignInPage from "./pages/signIn";
 import SignUpPage from "./pages/signUp";
 import ErrorPage from "./pages/error";
 import DashboardPage from "./latihan/pages/dashboard";
+import BalancePage from "./latihan/pages/balance";
 import { createBrowserRouter, RouterProvider, Navigate } from "react-router-dom";
 
 function App() {
@@ -23,6 +24,10 @@ function App() {
     {
       path: "/dashboard",
       element: <DashboardPage />,
+    },
+    {
+      path: "/balance",
+      element: <BalancePage />,
     },
   ]);
 

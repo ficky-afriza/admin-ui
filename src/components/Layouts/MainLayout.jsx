@@ -1,10 +1,22 @@
 import React from "react";
 import Logo from "../Elements/Logo";
 import Input from "../Elements/Input";
-
+import NotificationsIcon from '@mui/icons-material/Notifications';
+import Icon from "../Elements/icon";
+import { NavLink } from "react-router-dom";
 
 
 function MainLayout({ children }) {
+const menu = [
+    { id: 1, name: "Overview", icon: <Icon.Overview />, link: "/" },
+    { id: 2, name: "Balances", icon: <Icon.Balance />, link: "/balance" },
+    { id: 3, name: "Transaction", icon: <Icon.Transaction />, link: "/transaction", },
+    { id: 4, name: "Bills", icon: <Icon.Bill />, link: "/bill" },
+    { id: 5, name: "Expenses", icon: <Icon.Expense />, link: "/expense" },
+    { id: 6, name: "Goals", icon: <Icon.Goal />, link: "/goal" },
+    { id: 7, name: "Settings", icon: <Icon.Setting />, link: "/setting" },
+  ];
+
   return (
     <div className="flex min-h-screen">
       <aside className="bg-defaultBlack flex w-28 min-[480px]:w-64 text-special-bg2 flex-col justify-between px-3 min-[480px]:px-7 py-12">
@@ -12,26 +24,30 @@ function MainLayout({ children }) {
           <div className="mb-10">
             <Logo variant="secondary" />
           </div>
-          <nav>
-                <div className="flex hover:bg-special-bg3 hover:text-white px-4 py-3 rounded-md">
-                <div className="mx-auto min-[480px]:mx-0">O</div>
-                <div className="ms-3 hidden min-[480px]:block">Overview</div>
-            </div>
-            		<div className="flex hover:bg-special-bg3 hover:text-white px-4 py-3 rounded-md">
-                  <div className="mx-auto min-[480px]:mx-0">B</div>
-                  <div className="ms-3 hidden min-[480px]:block">Balances</div>
-                </div>
-                <div className="flex hover:bg-special-bg3 hover:text-white px-4 py-3 rounded-md">
-                  <div className="mx-auto min-[480px]:mx-0">T</div>
-                  <div className="ms-3 hidden min-[480px]:block">Transactions</div>
-                </div>
-          </nav>
+          	<nav>
+              {menu.map((item) => (
+                <NavLink
+                  key={item.id}
+                  to={item.link}
+                  	className={({ isActive }) =>
+                    `flex px-4 py-3 rounded-md hover:text-white hover:font-bold hover:scale-105 ${
+                      isActive
+                        ? "bg-primary text-white font-bold"
+                        : "hover:bg-special-bg3"
+                    }`
+                  }
+                >
+                  <div className="mx-auto sm:mx-0">{item.icon}</div>
+                  <div className="ms-3 hidden sm:block">{item.name}</div>
+                </NavLink>
+              ))}
+            </nav>
         </div>
 
         <div>
       		<div className="flex bg-special-bg3 text-white px-4 py-3 rounded-md">
-            <div className="mx-auto min-[480px]:mx-0">L</div>
-            <div className="ms-3 hidden min-[480px]:block">Logout</div>
+            <div className="mx-auto min-[480px]:mx-0"><Icon.Logout /></div>
+            <div className="ms-3 hidden min-[480px]:block">Icon.Logout</div>
             </div>
             <div className="my-10 border-b border-gray-03"></div>
         	<div className="flex justify-between items-center">
@@ -41,24 +57,25 @@ function MainLayout({ children }) {
                 <br />
                 View Profile
               </div>
-              <div className="hidden min-[480px]:block">icon</div>
+              <div className="hidden min-[480px]:block"><Icon.Detail size={15} /></div>
             </div>
         </div>
       </aside>
 
       <div className="bg-special-mainBg flex-1 flex flex-col">
-        <header className="flex items-center justify-between border-b border-gray-05 px-6 py-4">
+        <div className="flex items-center justify-between border-b border-gray-05 px-6 py-4">
           <div className="flex items-center gap-3 text-sm">
             <span className="font-bold text-2xl me-6 text-defaultBlack">Username</span>
-            <span className="text-gray-03 hidden min-[480px]:block">
-              May 19, 2023
-            </span>
+            <div className="text-gray-03 flex">
+                <Icon.ChevronRight size={20} />
+                <span>May 19, 2023</span>
           </div>
-            <div className="flex items-center gap-4">
-              <div>icon</div>
-              <Input backgroundColor="bg-white" border="border-white" />
             </div>
-        </header>
+            <div className="flex items-center gap-4">
+              <NotificationsIcon className="text-gray-1 scale-110" /> 
+            </div>
+             <Input backgroundColor="bg-white" border="border-white" />
+        </div>
         <main className="flex-1">{children}</main>
       </div>
     </div>
