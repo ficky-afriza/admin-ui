@@ -1,12 +1,13 @@
 import React from "react";
+import TemplateCenter from "../templates/TemplateCenter";
 import OrganismRegisterPanel from "../organisms/OrganismRegisterPanel";
 
-const RegisterPage = () => {
+const PageRegister = () => {
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gray-100">
+    <TemplateCenter>
       <OrganismRegisterPanel />
-    </div>
+    </TemplateCenter>
   );
 };
 
-export default RegisterPage;
+export default PageRegister;

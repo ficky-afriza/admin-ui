@@ -1,5 +1,4 @@
 import { useState } from "react";
-import PropTypes from "prop-types";
 
 function PostCard({ title, body }) {
   const [clicked, setClicked] = useState(false);
@@ -16,10 +15,5 @@ function PostCard({ title, body }) {
     </article>
   );
 }
-
-PostCard.propTypes = {
-  title: PropTypes.string.isRequired,
-  body: PropTypes.string.isRequired,
-};
 
 export default PostCard;
