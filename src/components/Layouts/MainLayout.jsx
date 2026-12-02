@@ -47,7 +47,7 @@ const menu = [
         <div>
       		<div className="flex bg-special-bg3 text-white px-4 py-3 rounded-md">
             <div className="mx-auto min-[480px]:mx-0"><Icon.Logout /></div>
-            <div className="ms-3 hidden min-[480px]:block">Icon.Logout</div>
+            <div className="ms-3 hidden min-[480px]:block">Logout</div>
             </div>
             <div className="my-10 border-b border-gray-03"></div>
         	<div className="flex justify-between items-center">
