@@ -71,10 +71,12 @@ const menu = [
                 <span>May 19, 2023</span>
           </div>
             </div>
-            <div className="flex items-center gap-4">
-              <NotificationsIcon className="text-gray-1 scale-110" /> 
+            <div className="flex min-w-0 items-center gap-4">
+              <NotificationsIcon className="shrink-0 text-gray-1 scale-110" />
+              <div className="w-64 min-w-0">
+                <Input backgroundColor="bg-white" border="border-white" />
+              </div>
             </div>
-             <Input backgroundColor="bg-white" border="border-white" />
         </div>
         <main className="flex-1">{children}</main>
       </div>
