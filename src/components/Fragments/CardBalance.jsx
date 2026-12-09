@@ -31,7 +31,7 @@ function CardBalance(props) {
 	                  {item.accountNumber}
 	                </div>
 	                <div className="flex flex-col justify-between">
-	                  <div className="ms-auto text-transparent">{item.logo}</div>
+	                  <div className="ms-auto">{item.logo}</div>
 	                  <div className="flex">
 	                    <span className="text-xl font-bold me-2">
 	                      ${item.balance}

@@ -1,12 +1,23 @@
-import React from "react";
+import React, { useContext } from "react";
 import Logo from "../Elements/Logo";
 import Input from "../Elements/Input";
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import Icon from "../Elements/icon";
 import { NavLink } from "react-router-dom";
+import { ThemeContext } from "../../themeContext";
 
 
 function MainLayout({ children }) {
+  const themes = [
+  { name: "theme-green", bgcolor: "bg-[#299D91]", color: "#299D91" },
+  { name: "theme-blue", bgcolor: "bg-[#1E90FF]", color: "#1E90FF" },
+  { name: "theme-purple", bgcolor: "bg-[#6A5ACD]", color: "#6A5ACD" },
+  { name: "theme-pink", bgcolor: "bg-[#DB7093]", color: "#DB7093" },
+  { name: "theme-brown", bgcolor: "bg-[#8B4513]", color: "#8B4513" },
+];
+
+const { theme, setTheme } = useContext(ThemeContext);
+
 const menu = [
     { id: 1, name: "Overview", icon: <Icon.Overview />, link: "/" },
     { id: 2, name: "Balances", icon: <Icon.Balance />, link: "/balance" },
@@ -18,7 +29,7 @@ const menu = [
   ];
 
   return (
-    <div className="flex min-h-screen">
+    <div className={`flex min-h-screen ${theme.name}`}>
       <aside className="bg-defaultBlack flex w-28 min-[480px]:w-64 text-special-bg2 flex-col justify-between px-3 min-[480px]:px-7 py-12">
         <div>
           <div className="mb-10">
@@ -43,12 +54,26 @@ const menu = [
               ))}
             </nav>
         </div>
-
+        	<div>
+            Themes
+            <div className="flex flex-col sm:flex-row gap-2 items-center">
+              {themes.map((t) => (
+                <div
+                  key={t.name}
+                  className={`${t.bgcolor} w-6 h-6 rounded-md cursor-pointer mb-2`}
+                  onClick={() => setTheme(t)}
+                ></div>
+              ))}
+            </div>
+          </div>
         <div>
+          <NavLink to="/login">
       		<div className="flex bg-special-bg3 text-white px-4 py-3 rounded-md">
-            <div className="mx-auto min-[480px]:mx-0"><Icon.Logout /></div>
+            <div className="mx-auto min-[480px]:mx-0 text-primary">
+              <Icon.Logout /></div>
             <div className="ms-3 hidden min-[480px]:block">Logout</div>
             </div>
+          </NavLink>
             <div className="my-10 border-b border-gray-03"></div>
         	<div className="flex justify-between items-center">
               <div>Avatar</div>
@@ -72,7 +97,7 @@ const menu = [
           </div>
             </div>
             <div className="flex min-w-0 items-center gap-4">
-              <NotificationsIcon className="shrink-0 text-gray-1 scale-110" />
+              <NotificationsIcon className="text-primary scale-110" />
               <div className="w-64 min-w-0">
                 <Input backgroundColor="bg-white" border="border-white" />
               </div>
