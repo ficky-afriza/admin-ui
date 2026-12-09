@@ -1,24 +1,23 @@
 import React from "react";
 import MainLayout from "../../components/Layouts/MainLayout";
-import Card from "../../components/Elements/Card";
 import CardBalance from "../../components/Fragments/CardBalance";
 import CardGoal from "../../components/Fragments/CardGoal";
 import CardUpcomingBill from "../../components/Fragments/CardUpcomingBill";
 import CardRecentTransaction from "../../components/Fragments/CardRecentTransaction";
 import CardStatistics from "../../components/Fragments/CardStatistics";
 import CardExpenseBreakdown from "../../components/Fragments/CardExpenseBreakdown";
-import { transactions, bills, expensesBreakdowns, expensesStatistics } from "./data";
+import { transactions, bills, expensesBreakdowns, balances, goals, expensesStatistics } from "./data";
 
 function dashboard() {
   return (
-    <>
+    <React.Fragment>
       	<MainLayout>
-        <div className="grid min-w-0 gap-8 px-6 sm:grid-cols-12 sm:grid-rows-3">
+        <div className="grid min-w-0 gap-8 px-6 sm:grid-cols-12">
           <div className="sm:col-span-4">
-            <CardBalance />
+            <CardBalance data={balances} />
           </div>
           <div className="sm:col-span-4">
-            <CardGoal />
+            <CardGoal data={goals} />
           </div>
           <div className="sm:col-span-4">
             <CardUpcomingBill data={bills} />
@@ -34,7 +33,7 @@ function dashboard() {
           </div>
         </div>
       </MainLayout>
-    </>
+    </React.Fragment>
     );
 }
 

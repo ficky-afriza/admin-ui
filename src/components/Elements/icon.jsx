@@ -1,6 +1,6 @@
 import OverviewSVG from "../../assets/icons/Overview.svg?react";
-import AccountBalanceWalletIcon from "@mui/icons-material/AccountBalanceWallet";
 import AccountBalanceIcon from "@mui/icons-material/AccountBalance";
+import AccountBalanceWalletIcon from "@mui/icons-material/AccountBalanceWallet";
 import ArrowDownwardIcon from "@mui/icons-material/ArrowDownward";
 import ArrowForwardIcon from "@mui/icons-material/ArrowForward";
 import ArrowUpwardIcon from "@mui/icons-material/ArrowUpward";
@@ -9,6 +9,8 @@ import ChevronRightIcon from "@mui/icons-material/ChevronRight";
 import CreditCardIcon from "@mui/icons-material/CreditCard";
 import DesignServicesIcon from "@mui/icons-material/DesignServices";
 import DirectionsCarIcon from "@mui/icons-material/DirectionsCar";
+import EditIcon from "@mui/icons-material/Edit";
+import EmojiEventsIcon from "@mui/icons-material/EmojiEvents";
 import FlagIcon from "@mui/icons-material/Flag";
 import HomeIcon from "@mui/icons-material/Home";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
@@ -22,15 +24,28 @@ import RestaurantIcon from "@mui/icons-material/Restaurant";
 import SettingsIcon from "@mui/icons-material/Settings";
 import ShoppingBagIcon from "@mui/icons-material/ShoppingBag";
 import SportsEsportsIcon from "@mui/icons-material/SportsEsports";
+import TargetIcon from "@mui/icons-material/TrackChanges";
 
 const createMuiIcon = (IconComponent) =>
-  ({ size = 24, color = "currentColor", ...props }) => (
-    <IconComponent sx={{ fontSize: size, color }} {...props} />
+  ({ size = 24, width, height, color = "currentColor", ...props }) => (
+    <IconComponent
+      sx={{
+        width: width ?? size,
+        height: height ?? size,
+        color,
+      }}
+      {...props}
+    />
   );
 
 const Icon = {
-  Overview: ({ size = 24, color = "currentColor", ...props }) => (
-    <OverviewSVG width={size} height={size} stroke={color} {...props} />
+  Overview: ({ size = 24, width, height, color = "currentColor", ...props }) => (
+    <OverviewSVG
+      width={width ?? size}
+      height={height ?? size}
+      stroke={color}
+      {...props}
+    />
   ),
   Transaction: createMuiIcon(ReceiptLongIcon),
   Balance: createMuiIcon(AccountBalanceWalletIcon),
@@ -53,9 +68,13 @@ const Icon = {
   ArrowRight: createMuiIcon(ArrowForwardIcon),
   ArrowDown: createMuiIcon(ArrowDownwardIcon),
   ArrowUp: createMuiIcon(ArrowUpwardIcon),
+  ArrowUpRight: createMuiIcon(ArrowForwardIcon),
+  Edit: createMuiIcon(EditIcon),
   Mastercard: createMuiIcon(CreditCardIcon),
   Visa: createMuiIcon(CreditCardIcon),
-  Bank: createMuiIcon(AccountBalanceIcon),
+  Brac: createMuiIcon(AccountBalanceIcon),
+  Target: createMuiIcon(TargetIcon),
+  Award: createMuiIcon(EmojiEventsIcon),
 };
 
 export default Icon;
