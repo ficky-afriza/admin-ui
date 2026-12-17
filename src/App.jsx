@@ -2,32 +2,71 @@ import "./App.css";
 import SignInPage from "./pages/signIn";
 import SignUpPage from "./pages/signUp";
 import ErrorPage from "./pages/error";
-import DashboardPage from "./latihan/pages/dashboard";
+import DashboardPage from "./pages/dashboard";
 import BalancePage from "./latihan/pages/balance";
 import { createBrowserRouter, RouterProvider, Navigate } from "react-router-dom";
+import { useContext } from "react";
+import { AuthContext } from "./context/authContext";
 
 function App() {
+  const { user } = useContext(AuthContext);
+
+  const RequireAuth = ({ children }) => {
+    if (!user) {
+      return <Navigate to="/login" replace />;
+    }
+    return children;
+  };
+
+  const NotRequireAuth = ({ children }) => {
+    if (user) {
+      return <Navigate to="/" replace />;
+    }
+    return children;
+  };
+
   const myRouter = createBrowserRouter([
     {
       path: "/",
-      element: <Navigate to="/dashboard" replace />,
+      element: (
+        <RequireAuth>
+          <DashboardPage />
+        </RequireAuth>
+      ),
+      errorElement: <ErrorPage />,
+    },
+    {
+      path: "/dashboard",
+      element: (
+        <RequireAuth>
+          <DashboardPage />
+        </RequireAuth>
+      ),
       errorElement: <ErrorPage />,
     },
     {
       path: "/login",
-      element: <SignInPage />,
+      element: (
+        <NotRequireAuth>
+          <SignInPage />
+        </NotRequireAuth>
+      ),
     },
     {
       path: "/register",
-      element: <SignUpPage />,
-    },
-    {
-      path: "/dashboard",
-      element: <DashboardPage />,
+      element: (
+        <NotRequireAuth>
+          <SignUpPage />
+        </NotRequireAuth>
+      ),
     },
     {
       path: "/balance",
-      element: <BalancePage />,
+      element: (
+        <RequireAuth>
+          <BalancePage />
+        </RequireAuth>
+      ),
     },
   ]);
 
