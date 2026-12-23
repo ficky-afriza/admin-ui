@@ -1,7 +1,9 @@
 import React, { useContext } from "react";
+import PropTypes from "prop-types";
 import Logo from "../Elements/Logo";
 import Input from "../Elements/Input";
 import NotificationsIcon from '@mui/icons-material/Notifications';
+import MoreVertIcon from "@mui/icons-material/MoreVert";
 import Icon from "../Elements/icon";
 import { NavLink } from "react-router-dom";
 import { ThemeContext } from "../../themeContext";
@@ -43,7 +45,8 @@ const menu = [
   };
 
   return (
-    <div className={`flex min-h-screen ${theme.name}`}>
+    <React.Fragment>
+      <div className={`flex min-h-screen ${theme.name}`}>
       <aside className="bg-defaultBlack flex w-28 min-[480px]:w-64 text-special-bg2 flex-col justify-between px-3 min-[480px]:px-7 py-12">
         <div>
           <div className="mb-10">
@@ -96,13 +99,13 @@ const menu = [
                 <br />
                 View Profile
               </div>
-              <div className="hidden min-[480px]:block"><Icon.Detail size={15} /></div>
+              <div className="hidden min-[480px]:block"><MoreVertIcon sx={{ fontSize: 15 }} /></div>
             </div>
         </div>
       </aside>
 
       <div className="bg-special-mainBg flex-1 flex flex-col">
-        <div className="flex items-center justify-between border-b border-gray-05 px-6 py-4">
+        <header className="flex items-center justify-between border-b border-gray-05 px-6 py-4">
           <div className="flex items-center gap-3 text-sm">
             <span className="font-bold text-2xl me-6 text-defaultBlack">{user.name}</span>
             <div className="text-gray-03 flex">
@@ -116,11 +119,16 @@ const menu = [
                 <Input backgroundColor="bg-white" border="border-white" />
               </div>
             </div>
-        </div>
+        </header>
         <main className="flex-1">{children}</main>
       </div>
-    </div>
+      </div>
+    </React.Fragment>
   );
 }
+
+MainLayout.propTypes = {
+  children: PropTypes.node.isRequired,
+};
 
 export default MainLayout;

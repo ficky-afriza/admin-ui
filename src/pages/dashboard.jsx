@@ -1,4 +1,4 @@
-import React, { useContext, useEffect, useState } from "react";
+import { useCallback, useContext, useEffect, useState } from "react";
 import MainLayout from "../components/Layouts/MainLayout";
 import CardBalance from "../components/Fragments/CardBalance";
 import CardGoal from "../components/Fragments/CardGoal";
@@ -16,29 +16,50 @@ import {
 } from "../latihan/pages/data";
 import { goalService } from "../services/dataService";
 import { AuthContext } from "../context/authContext";
+import AppSnackbar from "../components/Elements/AppSnackbar";
 
 function Dashboard() {
   const [goal, setGoal] = useState(null);
+  const [goalLoading, setGoalLoading] = useState(true);
+  const [snackbar, setSnackbar] = useState({
+    open: false,
+    message: "",
+    severity: "error",
+  });
+  const [logoutAfterAlert, setLogoutAfterAlert] = useState(false);
   const { logout } = useContext(AuthContext);
 
-  const fetchGoals = async () => {
+  const fetchGoals = useCallback(async () => {
     try {
       const data = await goalService();
       setGoal({
         targetAmount: data.target_amount ?? data.targetAmount,
         presentAmount: data.present_amount ?? data.presentAmount,
       });
-    } catch (err) {
-      console.error("Gagal mengambil data goals:", err);
-      if (err.status === 401) {
-        logout();
-      }
+    } catch (error) {
+      setSnackbar({
+        open: true,
+        message:
+          error.msg || error.message || "Gagal mengambil data goals",
+        severity: "error",
+      });
+      setGoal(goals);
+      setLogoutAfterAlert(error.status === 401);
+    } finally {
+      setGoalLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
     fetchGoals();
-  }, []);
+  }, [fetchGoals]);
+
+  const handleCloseSnackbar = () => {
+    setSnackbar((current) => ({ ...current, open: false }));
+    if (logoutAfterAlert) {
+      logout();
+    }
+  };
 
   return (
     <MainLayout>
@@ -47,7 +68,7 @@ function Dashboard() {
           <CardBalance data={balances} />
         </div>
         <div className="sm:col-span-4">
-          <CardGoal data={goal ?? goals} />
+          <CardGoal data={goalLoading ? {} : goal ?? goals} />
         </div>
         <div className="sm:col-span-4">
           <CardUpcomingBill data={bills} />
@@ -62,6 +83,12 @@ function Dashboard() {
           <CardExpenseBreakdown data={expensesBreakdowns} />
         </div>
       </div>
+      <AppSnackbar
+        open={snackbar.open}
+        message={snackbar.message}
+        severity={snackbar.severity}
+        onClose={handleCloseSnackbar}
+      />
     </MainLayout>
   );
 }
